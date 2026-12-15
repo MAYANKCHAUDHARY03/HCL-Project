@@ -15,17 +15,17 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier >>
 endobj
 6 0 obj
-<< /Type /Annot /Subtype /Link /Rect [144.5 735.0 324.5 748.0] /Border [0 0 0] /A << /S /URI /URI (https://github.com/mykcodes/HCL-Project-) >> >>
+<< /Type /Annot /Subtype /Link /Rect [144.5 735.0 360.5 748.0] /Border [0 0 0] /A << /S /URI /URI (https://github.com/MAYANKCHAUDHARY03/HCL-Project) >> >>
 endobj
 7 0 obj
-<< /Length 5446 >>
+<< /Length 5457 >>
 stream
 BT /F2 15 Tf 42 795 Td (Network Traffic Analysis and Anomaly Detection Report) Tj ET
 0.6 w 42 777 m 553 777 l S
-BT /F1 9 Tf 50 761 Td (- Name: Mayank Sharma) Tj ET
-BT /F1 9 Tf 50 749 Td (- Roll No: 2500320100703) Tj ET
+BT /F1 9 Tf 50 761 Td (- Name: Mayank Chaudhary) Tj ET
+BT /F1 9 Tf 50 749 Td (- Roll No: 2500320100699) Tj ET
 BT /F1 9 Tf 50 737 Td 0 0 0 rg (- GitHub Repository: ) Tj ET
-BT /F1 9 Tf 144.5 737 Td 0 0.25 0.65 rg (https://github.com/mykcodes/HCL-Project-) Tj 0 0 0 rg ET
+BT /F1 9 Tf 144.5 737 Td 0 0.25 0.65 rg (https://github.com/MAYANKCHAUDHARY03/HCL-Project) Tj 0 0 0 rg ET
 BT /F2 12 Tf 42 713 Td (1. Summary) Tj ET
 BT /F1 9 Tf 50 697 Td (- Total packets analyzed: 1177) Tj ET
 BT /F1 9 Tf 50 685 Td (- Total bytes observed: 665890 bytes over 1492.78s) Tj ET
@@ -84,11 +84,11 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Annots [ 6 0 R ] /Contents 7 0 R >>
 endobj
 9 0 obj
-<< /Length 2307 >>
+<< /Length 2304 >>
 stream
 BT /F1 9 Tf 50 795 Td (- Suspicious Domains: bad-c2.example, c2-sync-agent.example) Tj ET
 BT /F1 9 Tf 50 783 Td (- Abused Ports: 22, 53, 80, 3389, 4444, 8088, 8443) Tj ET
-BT /F1 9 Tf 50 771 Td (- Carved PCAP evidence: `D:\\CODING\\Projects\\HCL Project\\output\\incident_evidence.pcap`) Tj ET
+BT /F1 9 Tf 50 771 Td (- Carved PCAP evidence: `C:\\CyberSecurity\\Project HCL\\output\\incident_evidence.pcap`) Tj ET
 BT /F1 9 Tf 50 759 Td (  \(501 packets\)) Tj ET
 BT /F2 12 Tf 42 735 Td (5. Mitigation, Recovery & Prevention) Tj ET
 BT /F2 10 Tf 42 715 Td (Containment Actions) Tj ET
@@ -129,12 +129,12 @@ xref
 0000000194 00000 n 
 0000000269 00000 n 
 0000000337 00000 n 
-0000000499 00000 n 
-0000005997 00000 n 
-0000006161 00000 n 
-0000008520 00000 n 
+0000000507 00000 n 
+0000006016 00000 n 
+0000006180 00000 n 
+0000008536 00000 n 
 trailer
 << /Size 11 /Root 1 0 R >>
 startxref
-8667
+8683
 %%EOF

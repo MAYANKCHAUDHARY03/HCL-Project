@@ -1,9 +1,9 @@
 {
   "project": {
     "title": "Network Traffic Analysis and Anomaly Detection",
-    "student_name": "Mayank Sharma",
-    "roll_no": "2500320100703",
-    "github_repo": "https://github.com/mykcodes/HCL-Project-"
+    "student_name": "Mayank Chaudhary",
+    "roll_no": "2500320100699",
+    "github_repo": "https://github.com/MAYANKCHAUDHARY03/HCL-Project"
   },
   "baseline": {
     "packet_count": 1177,
@@ -994,7 +994,7 @@
       }
     ],
     "carved_pcap_packets": 501,
-    "carved_pcap_path": "D:\\CODING\\Projects\\HCL Project\\output\\incident_evidence.pcap"
+    "carved_pcap_path": "C:\\CyberSecurity\\Project HCL\\output\\incident_evidence.pcap"
   },
   "mitigation": {
     "containment": [

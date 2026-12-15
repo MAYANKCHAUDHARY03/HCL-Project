@@ -70,8 +70,8 @@ def write_reports(
     lines: list[str] = []
     lines.append("# Network Traffic Analysis and Anomaly Detection Report\n")
 
-    student_name = meta.get("student_name", "Mayank Sharma")
-    roll_no = meta.get("roll_no", "2500320100703")
+    student_name = meta.get("student_name", "Mayank Chaudhary")
+    roll_no = meta.get("roll_no", "2500320100699")
     github_repo = meta.get("github_repo", "")
     lines.append(f"- Name: {student_name}")
     lines.append(f"- Roll No: {roll_no}")

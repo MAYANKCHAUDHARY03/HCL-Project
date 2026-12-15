@@ -26,8 +26,8 @@ def write_html_report(
     }
     data_json = json.dumps(payload).replace("</", "<\\/")
 
-    name = html.escape(project_meta.get("student_name", "Mayank Sharma"))
-    roll = html.escape(str(project_meta.get("roll_no", "2500320100703")))
+    name = html.escape(project_meta.get("student_name", "Mayank Chaudhary"))
+    roll = html.escape(str(project_meta.get("roll_no", "2500320100699")))
     repo_url = project_meta.get("github_repo", "")
     repo_esc = html.escape(repo_url)
 

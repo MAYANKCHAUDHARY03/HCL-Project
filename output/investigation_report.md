@@ -1,8 +1,8 @@
 # Network Traffic Analysis and Anomaly Detection Report
 
-- Name: Mayank Sharma
-- Roll No: 2500320100703
-- GitHub Repository: https://github.com/mykcodes/HCL-Project-
+- Name: Mayank Chaudhary
+- Roll No: 2500320100699
+- GitHub Repository: https://github.com/MAYANKCHAUDHARY03/HCL-Project
 
 ## 1. Summary
 - Total packets analyzed: 1177
@@ -58,7 +58,7 @@
 - External IoC IPs: 198.51.100.77, 198.51.100.99, 203.0.113.50, 203.0.113.80
 - Suspicious Domains: bad-c2.example, c2-sync-agent.example
 - Abused Ports: 22, 53, 80, 3389, 4444, 8088, 8443
-- Carved PCAP evidence: `D:\CODING\Projects\HCL Project\output\incident_evidence.pcap` (501 packets)
+- Carved PCAP evidence: `C:\CyberSecurity\Project HCL\output\incident_evidence.pcap` (501 packets)
 
 ## 5. Mitigation, Recovery & Prevention
 ### Containment Actions
