@@ -42,7 +42,7 @@ def run_pipeline(
         assets_cfg,
         carve_path=carved_pcap,
     )
-    md_path, json_path = write_reports(
+    md_path, json_path, pdf_path = write_reports(
         out_dir,
         baseline,
         det_res["alerts"],
@@ -56,6 +56,7 @@ def run_pipeline(
         port_txt = f":{alert.dst_port}" if alert.dst_port else ""
         print(f"  [{alert.severity.upper()}] {alert.alert_type}: {alert.src_ip} -> {alert.dst_ip}{port_txt} ({alert.mitre_id})")
     print(f"Report written to: {md_path}")
+    print(f"PDF report written to: {pdf_path}")
     print(f"JSON summary written to: {json_path}")
     return {"baseline": baseline, "alerts": det_res["alerts"], "investigation": investigation}
 

@@ -1,0 +1,132 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [ 7 0 R 9 0 R ] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 5473 >>
+stream
+BT /F2 15 Tf 42 795 Td (Network Traffic Analysis and Anomaly Detection Report) Tj ET
+0.6 w 42 777 m 553 777 l S
+BT /F2 12 Tf 42 755 Td (1. Summary) Tj ET
+BT /F1 9 Tf 50 739 Td (- Total packets analyzed: 1177) Tj ET
+BT /F1 9 Tf 50 727 Td (- Total bytes observed: 665890 bytes over 1492.78s) Tj ET
+BT /F1 9 Tf 50 715 Td (- Active alerts triggered: 12 \(suppressed by whitelist: 1\)) Tj ET
+BT /F1 9 Tf 50 703 Td (- Severity breakdown: medium: 4, high: 7, critical: 1) Tj ET
+BT /F2 10 Tf 42 681 Td (Affected Systems) Tj ET
+BT /F1 9 Tf 50 667 Td (- 192.168.10.2 \(dc-dns-01, dns_server\) - targeted) Tj ET
+BT /F1 9 Tf 50 655 Td (- 192.168.10.20 \(ws-user-01, workstation\) - compromised_source) Tj ET
+BT /F1 9 Tf 50 643 Td (- 192.168.10.30 \(srv-file-01, file_web_server\) - targeted) Tj ET
+BT /F1 9 Tf 50 631 Td (- 192.168.10.40 \(srv-db-01, db_backup_server\) - targeted) Tj ET
+BT /F1 9 Tf 50 619 Td (- 192.168.10.5 \(sec-mon-01, monitoring_siem\) - targeted) Tj ET
+BT /F2 12 Tf 42 595 Td (2. Baseline Traffic Profile) Tj ET
+BT /F1 9 Tf 50 579 Td (- Traffic segments: North-South = 979 pkts, East-West = 198 pkts) Tj ET
+BT /F1 9 Tf 50 567 Td (- Protocols: {'UDP': 168, 'TCP': 1009}) Tj ET
+BT /F1 9 Tf 50 555 Td (- Bandwidth: avg 446.07 B/s, mean 26635.6 B/window \(stdev 63619.55\)) Tj ET
+BT /F1 9 Tf 50 543 Td (- DNS queries: 84 total, 23 unique domains, avg query length 21.86) Tj ET
+BT /F1 9 Tf 50 531 Td (- Top talkers \(bytes\):) Tj ET
+BT /F1 9 Tf 62 519 Td (- 192.168.10.20: 309982 bytes) Tj ET
+BT /F1 9 Tf 62 507 Td (- 104.18.20.15: 204474 bytes) Tj ET
+BT /F1 9 Tf 62 495 Td (- 93.184.216.34: 85498 bytes) Tj ET
+BT /F1 9 Tf 62 483 Td (- 151.101.1.69: 34178 bytes) Tj ET
+BT /F1 9 Tf 62 471 Td (- 192.168.10.2: 9600 bytes) Tj ET
+BT /F2 12 Tf 42 447 Td (3. Detected Alerts & Evidence) Tj ET
+BT /F3 6.5 Tf 42 431 Td (Time \(UTC\)          Severity Method         Type              Source         Destination      Port  MITRE) Tj ET
+BT /F3 6.5 Tf 42 421 Td (2025-12-15 03:55:00 medium   behavior-based PORT_SCAN         203.0.113.50   192.168.10.20    -     T1046 \(Network Ser.) Tj ET
+BT /F3 6.5 Tf 42 411 Td (2025-12-15 03:55:00 high     behavior-based BRUTE_FORCE       203.0.113.50   192.168.10.20    22    T1110 \(Brute Force\)) Tj ET
+BT /F3 6.5 Tf 42 401 Td (2025-12-15 03:56:05 high     behavior-based BRUTE_FORCE       203.0.113.50   192.168.10.30    3389  T1110 \(Brute Force\)) Tj ET
+BT /F3 6.5 Tf 42 391 Td (2025-12-15 03:56:40 high     rule-based     IDS_SIGNATURE     192.168.10.20  198.51.100.77    4444  T1571 \(Non-Standar.) Tj ET
+BT /F3 6.5 Tf 42 381 Td (2025-12-15 03:57:00 medium   rule-based     IDS_SIGNATURE     192.168.10.20  198.51.100.77    8443  T1573 \(Encrypted C.) Tj ET
+BT /F3 6.5 Tf 42 371 Td (2025-12-15 03:57:00 high     behavior-based C2_BEACONING      192.168.10.20  198.51.100.77    8443  T1071 \(Application.) Tj ET
+BT /F3 6.5 Tf 42 361 Td (2025-12-15 03:58:00 high     behavior-based LATERAL_MOVEMENT  192.168.10.20  192.168.10.30, . -     T1021 \(Remote Serv.) Tj ET
+BT /F3 6.5 Tf 42 351 Td (2025-12-15 03:59:00 high     behavior-based DNS_TUNNELING     192.168.10.20  192.168.10.2     53    T1048.003 \(Exfiltr.) Tj ET
+BT /F3 6.5 Tf 42 341 Td (2025-12-15 04:00:05 medium   behavior-based TRAFFIC_SPIKE     192.168.10.20  198.51.100.99    8088  T1498 \(Network Den.) Tj ET
+BT /F3 6.5 Tf 42 331 Td (2025-12-15 04:00:20 critical behavior-based DATA_EXFILTRATION 192.168.10.20  198.51.100.99    8088  T1048 \(Exfiltratio.) Tj ET
+BT /F3 6.5 Tf 42 321 Td (2025-12-15 04:00:20 medium   rule-based     UNUSUAL_PORT      192.168.10.20  198.51.100.99    8088  T1571 \(Non-Standar.) Tj ET
+BT /F3 6.5 Tf 42 311 Td (2025-12-15 04:01:40 high     behavior-based DDOS_FLOOD        203.0.113.80   192.168.10.30    80    T1498 \(Network Den.) Tj ET
+BT /F2 10 Tf 42 291 Td (Whitelisted / Suppressed Events) Tj ET
+BT /F1 9 Tf 50 277 Td (- TRAFFIC_SPIKE \(104.18.20.15 -> 192.168.10.20:52300\) suppressed \(Whitelisted service:) Tj ET
+BT /F1 9 Tf 50 265 Td (  Ubuntu Software Updates\)) Tj ET
+BT /F2 12 Tf 42 241 Td (4. Root Cause Analysis & Indicators of Compromise) Tj ET
+BT /F1 9 Tf 50 225 Td (- Entry Vector / Initial Access: External host\(s\) performed port scanning and) Tj ET
+BT /F1 9 Tf 50 213 Td (  credential brute-force attempts against SSH/RDP services.) Tj ET
+BT /F1 9 Tf 50 201 Td (- Command & Control \(C2\): Compromised internal workstation established non-standard) Tj ET
+BT /F1 9 Tf 50 189 Td (  port callbacks and periodic beaconing to external C2 infrastructure.) Tj ET
+BT /F1 9 Tf 50 177 Td (- Lateral Movement: Compromised host probed multiple internal servers over SMB/RPC/RDP) Tj ET
+BT /F1 9 Tf 50 165 Td (  \(ports 135, 445, 3389\).) Tj ET
+BT /F1 9 Tf 50 153 Td (- Data Exfiltration: High-entropy DNS tunneling queries and large asymmetric outbound) Tj ET
+BT /F1 9 Tf 50 141 Td (  transfers were observed toward external endpoints.) Tj ET
+BT /F1 9 Tf 50 129 Td (- Availability Impact: High-rate inbound packet flood targeted internal web/file) Tj ET
+BT /F1 9 Tf 50 117 Td (  services.) Tj ET
+BT /F1 9 Tf 50 99 Td (- External IoC IPs: 198.51.100.77, 198.51.100.99, 203.0.113.50, 203.0.113.80) Tj ET
+BT /F1 9 Tf 50 87 Td (- Suspicious Domains: bad-c2.example, c2-sync-agent.example) Tj ET
+BT /F1 9 Tf 50 75 Td (- Abused Ports: 22, 53, 80, 3389, 4444, 8088, 8443) Tj ET
+BT /F1 9 Tf 50 63 Td (- Carved PCAP evidence: `D:\\CODING\\Projects\\HCL Project\\output\\incident_evidence.pcap`) Tj ET
+BT /F1 8 Tf 510 28 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2014 >>
+stream
+BT /F1 9 Tf 50 795 Td (  \(501 packets\)) Tj ET
+BT /F2 12 Tf 42 771 Td (5. Mitigation, Recovery & Prevention) Tj ET
+BT /F2 10 Tf 42 751 Td (Containment Actions) Tj ET
+BT /F1 9 Tf 50 737 Td (- Block malicious external IPs at perimeter firewall: 198.51.100.77, 198.51.100.99,) Tj ET
+BT /F1 9 Tf 50 725 Td (  203.0.113.50, 203.0.113.80.) Tj ET
+BT /F1 9 Tf 50 713 Td (- Sinkhole or block suspicious domains in DNS resolver: bad-c2.example, c2-sync-) Tj ET
+BT /F1 9 Tf 50 701 Td (  agent.example.) Tj ET
+BT /F1 9 Tf 50 689 Td (- Isolate compromised internal host\(s\) from LAN/VLAN: 192.168.10.20.) Tj ET
+BT /F1 9 Tf 50 677 Td (- Reset credentials and revoke active sessions for accounts on affected systems.) Tj ET
+BT /F2 10 Tf 42 655 Td (Recovery Actions) Tj ET
+BT /F1 9 Tf 50 641 Td (- Image or re-provision compromised hosts and verify persistence mechanisms are) Tj ET
+BT /F1 9 Tf 50 629 Td (  removed.) Tj ET
+BT /F1 9 Tf 50 617 Td (- Patch exposed services \(SSH, RDP, SMB\) and disable unused ports on servers.) Tj ET
+BT /F1 9 Tf 50 605 Td (- Deploy updated Suricata/Snort signatures for detected C2 ports and suspicious TLS) Tj ET
+BT /F1 9 Tf 50 593 Td (  SNIs.) Tj ET
+BT /F2 10 Tf 42 571 Td (Prevention Recommendations) Tj ET
+BT /F1 9 Tf 50 557 Td (- Enforce egress filtering: restrict outbound traffic on non-standard ports \(e.g.,) Tj ET
+BT /F1 9 Tf 50 545 Td (  4444, 8088, 8443\).) Tj ET
+BT /F1 9 Tf 50 533 Td (- Segment workstation VLANs from server/DB VLANs and restrict East-West SMB/RDP/RPC) Tj ET
+BT /F1 9 Tf 50 521 Td (  access.) Tj ET
+BT /F1 9 Tf 50 509 Td (- Enable DNS query logging and entropy/length monitoring to catch DNS tunneling early.) Tj ET
+BT /F1 9 Tf 50 497 Td (- Apply least-privilege and Zero Trust network access controls across internal) Tj ET
+BT /F1 9 Tf 50 485 Td (  services.) Tj ET
+BT /F1 9 Tf 50 473 Td (- Continue tuning whitelist rules for approved business traffic \(e.g., OS update) Tj ET
+BT /F1 9 Tf 50 461 Td (  servers\).) Tj ET
+BT /F1 8 Tf 510 28 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000123 00000 n 
+0000000193 00000 n 
+0000000268 00000 n 
+0000000336 00000 n 
+0000005861 00000 n 
+0000006007 00000 n 
+0000008073 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+8219
+%%EOF

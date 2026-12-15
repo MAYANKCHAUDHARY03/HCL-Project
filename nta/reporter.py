@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from nta.detector import Alert
+from nta.pdf_report import markdown_to_pdf
 
 
 def build_mitigation_plan(investigation: dict) -> dict:
@@ -46,7 +47,7 @@ def write_reports(
     alerts: list[Alert],
     suppressed_alerts: list[Alert],
     investigation: dict,
-) -> tuple[Path, Path]:
+) -> tuple[Path, Path, Path]:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     mitigation = build_mitigation_plan(investigation)
@@ -158,8 +159,10 @@ def write_reports(
         lines.append(f"- {step}")
     lines.append("")
 
+    md_text = "\n".join(lines)
     md_path = out / "investigation_report.md"
     with open(md_path, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
+        f.write(md_text)
 
-    return md_path, json_path
+    pdf_path = markdown_to_pdf(md_text, out / "investigation_report.pdf")
+    return md_path, json_path, pdf_path
