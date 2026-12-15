@@ -1,0 +1,33 @@
+{
+  "internal_subnets": ["192.168.10.0/24"],
+  "hosts": {
+    "192.168.10.2": {"name": "dc-dns-01", "role": "dns_server", "os": "Ubuntu", "criticality": "high"},
+    "192.168.10.5": {"name": "sec-mon-01", "role": "monitoring_siem", "os": "Ubuntu", "criticality": "high"},
+    "192.168.10.20": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"},
+    "192.168.10.30": {"name": "srv-file-01", "role": "file_web_server", "os": "Ubuntu", "criticality": "high"},
+    "192.168.10.40": {"name": "srv-db-01", "role": "db_backup_server", "os": "Ubuntu", "criticality": "high"}
+  },
+  "whitelisted_services": [
+    {
+      "name": "Ubuntu Software Updates",
+      "dst_ip": "104.18.20.15",
+      "dst_port": 443,
+      "proto": "TCP",
+      "suppress_alerts": ["DATA_EXFILTRATION", "TRAFFIC_SPIKE"]
+    },
+    {
+      "name": "Internal DNS Resolver",
+      "dst_ip": "192.168.10.2",
+      "dst_port": 53,
+      "proto": "UDP",
+      "suppress_alerts": ["TRAFFIC_SPIKE"]
+    },
+    {
+      "name": "Public DNS Resolver",
+      "dst_ip": "8.8.8.8",
+      "dst_port": 53,
+      "proto": "UDP",
+      "suppress_alerts": ["UNUSUAL_PORT"]
+    }
+  ]
+}

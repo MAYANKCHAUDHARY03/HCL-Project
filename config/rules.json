@@ -1,0 +1,57 @@
+{
+  "standard_ports": [22, 53, 80, 123, 135, 139, 443, 445, 587, 3389],
+  "suspicious_ports": [4444, 5555, 6667, 8088, 8443, 9001, 31337],
+  "brute_force_ports": [21, 22, 23, 445, 3389],
+  "lateral_movement_ports": [135, 139, 445, 3389],
+  "thresholds": {
+    "port_scan_unique_ports": 15,
+    "port_scan_window_sec": 120,
+    "brute_force_attempts": 10,
+    "brute_force_window_sec": 120,
+    "lateral_min_targets": 2,
+    "lateral_min_connections": 4,
+    "lateral_window_sec": 180,
+    "beaconing_min_events": 6,
+    "beaconing_max_cv": 0.25,
+    "beaconing_min_interval_sec": 5,
+    "dns_tunnel_min_qname_len": 40,
+    "dns_tunnel_min_entropy": 3.4,
+    "dns_tunnel_min_queries": 10,
+    "exfil_min_outbound_bytes": 150000,
+    "exfil_min_upload_ratio": 3.0,
+    "traffic_spike_zscore": 2.2,
+    "ddos_min_packets_per_window": 80,
+    "window_sec": 60
+  },
+  "signatures": [
+    {
+      "sid": "1001",
+      "name": "Suspicious C2 Port Usage",
+      "severity": "high",
+      "proto": "TCP",
+      "dst_ports": [4444, 5555, 6667, 31337],
+      "mitre_id": "T1571",
+      "mitre_name": "Non-Standard Port"
+    },
+    {
+      "sid": "1002",
+      "name": "Cleartext HTTP / Potential Suspicious URI",
+      "severity": "low",
+      "proto": "TCP",
+      "dst_ports": [80],
+      "payload_contains": ["cmd=", "/shell", "powershell", "wget http"],
+      "mitre_id": "T1071.001",
+      "mitre_name": "Web Protocols"
+    },
+    {
+      "sid": "1003",
+      "name": "Suspicious Self-Signed or Rare TLS SNI",
+      "severity": "medium",
+      "proto": "TCP",
+      "dst_ports": [443, 8443],
+      "sni_contains": ["c2", "update-check-bad", "evil", "rawip"],
+      "mitre_id": "T1573",
+      "mitre_name": "Encrypted Channel"
+    }
+  ]
+}
