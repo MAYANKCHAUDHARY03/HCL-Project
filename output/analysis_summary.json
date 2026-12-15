@@ -1,4 +1,10 @@
 {
+  "project": {
+    "title": "Network Traffic Analysis and Anomaly Detection",
+    "student_name": "Mayank Sharma",
+    "roll_no": "2500320100703",
+    "github_repo": "https://github.com/your-username/HCL-Project"
+  },
   "baseline": {
     "packet_count": 1177,
     "total_bytes": 665890,

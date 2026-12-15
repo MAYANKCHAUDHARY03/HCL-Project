@@ -11,8 +11,9 @@ Python implementation of the core traffic collection, baseline profiling, rule/b
 - `nta/baseline.py` - Profiles top talkers, protocol/port usage, North-South vs East-West segments, DNS patterns, and per-window bandwidth.
 - `nta/detector.py` - Runs signature checks and behavioral anomaly detection, then applies asset enrichment and whitelist filtering.
 - `nta/investigator.py` - Extracts IoCs, builds the chronological timeline, maps MITRE ATT&CK techniques, summarizes attack stages, and carves matching packets into `incident_evidence.pcap`.
-- `nta/reporter.py` - Writes `investigation_report.md`, `investigation_report.pdf`, and `analysis_summary.json` with containment, recovery, and prevention steps.
-- `nta/pdf_report.py` - Pure-Python A4 PDF renderer for the investigation report.
+- `nta/reporter.py` - Writes `investigation_report.md`, `investigation_report.pdf`, `investigation_report.html`, and `analysis_summary.json` with containment, recovery, and prevention steps.
+- `nta/pdf_report.py` - Pure-Python A4 PDF renderer with clickable URI links.
+- `nta/html_report.py` - Self-contained interactive HTML report with traffic spike chart, alert filters, and checklist.
 - `main.py` - CLI entry point.
 - `tests/test_detection.py` - Unit tests (`unittest`).
 
@@ -41,6 +42,7 @@ python -m unittest discover -s tests -v
 - `data/lab_traffic.pcap` - Simulated lab packet capture (can be opened in Wireshark).
 - `data/conn.log`, `data/dns.log` - Zeek-style connection and DNS JSON logs.
 - `output/investigation_report.md` - Incident report with baseline metrics, alerts, IoCs, and remediation steps.
-- `output/investigation_report.pdf` - PDF version of the investigation report.
+- `output/investigation_report.pdf` - PDF version of the investigation report with clickable GitHub link.
+- `output/investigation_report.html` - Interactive HTML dashboard/report (open in any browser).
 - `output/analysis_summary.json` - Structured JSON output of baseline, alerts, and investigation data.
 - `output/incident_evidence.pcap` - Carved PCAP containing packets linked to the detected incidents.

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Traffic Analysis Report - Mayank Sharma</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #59636e;
+    --accent: #0969da;
+    --crit: #cf222e;
+    --high: #bc4c00;
+    --med: #9a6700;
+    --low: #1a7f37;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .header, .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  h1 { margin: 0 0 8px 0; font-size: 20px; }
+  h2 { margin: 0 0 12px 0; font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .meta span { margin-right: 18px; display: inline-block; }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .btn:hover { background: #f3f4f6; }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); }
+  .kpi .val { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  input[type="text"], select {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 13px;
+    background: #fff;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { background: #f6f8fa; font-weight: 600; }
+  tr.alert-row { cursor: pointer; }
+  tr.alert-row:hover { background: #f6f8fa; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .sev-critical { background: var(--crit); }
+  .sev-high { background: var(--high); }
+  .sev-medium { background: var(--med); }
+  .sev-low { background: var(--low); }
+  .detail-row { background: #f9fafb; display: none; }
+  .detail-row.open { display: table-row; }
+  pre {
+    margin: 6px 0 0 0;
+    padding: 10px;
+    background: #f3f4f6;
+    border-radius: 4px;
+    font-size: 12px;
+    overflow-x: auto;
+  }
+  .chart-wrap { position: relative; overflow-x: auto; }
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: #1f2328;
+    color: #fff;
+    padding: 6px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: none;
+    z-index: 20;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  ul { margin: 6px 0; padding-left: 20px; font-size: 13px; }
+  .check-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .no-print { display: none; }
+    .detail-row { display: table-row !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <h1>Network Traffic Analysis and Anomaly Detection Report</h1>
+        <div class="meta">
+          <span><strong>Name:</strong> Mayank Sharma</span>
+          <span><strong>Roll No:</strong> 2500320100703</span>
+          <span><strong>GitHub:</strong> <a href="https://github.com/your-username/HCL-Project" target="_blank" rel="noopener">https://github.com/your-username/HCL-Project</a></span>
+        </div>
+      </div>
+      <div class="no-print">
+        <button class="btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="section">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <h2 style="border:none; margin:0; padding:0;">Traffic Spike &amp; Bandwidth Timeline (60s Windows)</h2>
+      <div class="no-print">
+        <button class="btn active" id="metric-bytes" onclick="setMetric('bytes')">Bytes</button>
+        <button class="btn" id="metric-packets" onclick="setMetric('packets')">Packets</button>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg id="spike-chart" width="1060" height="200" viewBox="0 0 1060 200"></svg>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Detected Alerts &amp; Whitelist Tuning</h2>
+    <div class="controls no-print">
+      <button class="btn active" data-sev="all" onclick="setSev('all', this)">All</button>
+      <button class="btn" data-sev="critical" onclick="setSev('critical', this)">Critical</button>
+      <button class="btn" data-sev="high" onclick="setSev('high', this)">High</button>
+      <button class="btn" data-sev="medium" onclick="setSev('medium', this)">Medium</button>
+      <select id="method-filter" onchange="renderAlerts()">
+        <option value="all">All Methods</option>
+        <option value="rule-based">Rule-based</option>
+        <option value="behavior-based">Behavior-based</option>
+      </select>
+      <input type="text" id="search-box" placeholder="Search IP, port, MITRE, type..." oninput="renderAlerts()">
+      <label style="font-size:13px; margin-left:auto;">
+        <input type="checkbox" id="show-suppressed" onchange="renderAlerts()"> Show whitelisted
+      </label>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Time (UTC)</th>
+          <th>Severity</th>
+          <th>Type</th>
+          <th>Source</th>
+          <th>Destination</th>
+          <th>Port</th>
+          <th>Method</th>
+          <th>MITRE</th>
+        </tr>
+      </thead>
+      <tbody id="alerts-body"></tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="section">
+      <h2>Baseline Profile &amp; Assets</h2>
+      <div id="baseline-box"></div>
+    </div>
+    <div class="section">
+      <h2>Root Cause &amp; Indicators of Compromise</h2>
+      <div id="rca-box"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Mitigation &amp; Prevention Checklist</h2>
+    <div id="mitigation-box"></div>
+  </div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+const REPORT = {"project": {"title": "Network Traffic Analysis and Anomaly Detection", "student_name": "Mayank Sharma", "roll_no": "2500320100703", "github_repo": "https://github.com/your-username/HCL-Project"}, "baseline": {"packet_count": 1177, "total_bytes": 665890, "duration_sec": 1492.78, "top_talkers_by_bytes": [["192.168.10.20", 309982], ["104.18.20.15", 204474], ["93.184.216.34", 85498], ["151.101.1.69", 34178], ["192.168.10.2", 9600]], "top_talkers_by_packets": [["192.168.10.20", 568], ["104.18.20.15", 141], ["203.0.113.80", 120], ["93.184.216.34", 104], ["192.168.10.2", 84]], "protocols": {"UDP": 168, "TCP": 1009}, "top_ports": [[443, 201], [8088, 181], [52300, 141], [80, 139], [53, 85], [22, 33], [3389, 16], [8443, 13], [445, 8], [45008, 4]], "segments": {"north_south": 979, "east_west": 198, "external": 0}, "dns_summary": {"total_queries": 84, "unique_domains": 23, "avg_length": 21.86}, "bandwidth": {"mean_bytes_per_window": 26635.6, "stdev_bytes_per_window": 63619.55, "avg_bps": 446.07}, "time_windows": [{"window_index": 0, "start_utc": "03:40:00", "packets": 25, "bytes": 9598}, {"window_index": 1, "start_utc": "03:41:00", "packets": 27, "bytes": 10966}, {"window_index": 2, "start_utc": "03:42:00", "packets": 21, "bytes": 8973}, {"window_index": 3, "start_utc": "03:43:00", "packets": 23, "bytes": 8205}, {"window_index": 4, "start_utc": "03:44:00", "packets": 25, "bytes": 9602}, {"window_index": 5, "start_utc": "03:45:00", "packets": 14, "bytes": 4561}, {"window_index": 6, "start_utc": "03:46:00", "packets": 24, "bytes": 8487}, {"window_index": 7, "start_utc": "03:47:00", "packets": 159, "bytes": 210603}, {"window_index": 8, "start_utc": "03:48:00", "packets": 21, "bytes": 6836}, {"window_index": 9, "start_utc": "03:49:00", "packets": 16, "bytes": 5930}, {"window_index": 10, "start_utc": "03:50:00", "packets": 26, "bytes": 9868}, {"window_index": 11, "start_utc": "03:51:00", "packets": 14, "bytes": 4556}, {"window_index": 12, "start_utc": "03:52:00", "packets": 21, "bytes": 6827}, {"window_index": 13, "start_utc": "03:53:00", "packets": 21, "bytes": 6832}, {"window_index": 14, "start_utc": "03:54:00", "packets": 17, "bytes": 6216}, {"window_index": 15, "start_utc": "03:55:00", "packets": 139, "bytes": 16580}, {"window_index": 16, "start_utc": "03:56:00", "packets": 41, "bytes": 6538}, {"window_index": 17, "start_utc": "03:57:00", "packets": 25, "bytes": 7466}, {"window_index": 18, "start_utc": "03:58:00", "packets": 40, "bytes": 8222}, {"window_index": 19, "start_utc": "03:59:00", "packets": 63, "bytes": 13345}, {"window_index": 20, "start_utc": "04:00:00", "packets": 210, "bytes": 262143}, {"window_index": 21, "start_utc": "04:01:00", "packets": 140, "bytes": 12717}, {"window_index": 22, "start_utc": "04:02:00", "packets": 23, "bytes": 7156}, {"window_index": 23, "start_utc": "04:03:00", "packets": 21, "bytes": 6831}, {"window_index": 24, "start_utc": "04:04:00", "packets": 21, "bytes": 6832}], "per_asset": {"192.168.10.20": {"packets_sent": 568, "packets_recv": 465, "bytes_sent": 309982, "bytes_recv": 347100}, "192.168.10.2": {"packets_sent": 84, "packets_recv": 84, "bytes_sent": 9600, "bytes_recv": 7077}, "192.168.10.30": {"packets_sent": 23, "packets_recv": 139, "bytes_sent": 7054, "bytes_recv": 8822}, "192.168.10.40": {"packets_sent": 3, "packets_recv": 3, "bytes_sent": 222, "bytes_recv": 222}, "192.168.10.5": {"packets_sent": 3, "packets_recv": 3, "bytes_sent": 222, "bytes_recv": 222}}}, "alerts": [{"alert_type": "PORT_SCAN", "severity": "medium", "title": "Network Port Scanning Detected", "src_ip": "203.0.113.50", "dst_ip": "192.168.10.20", "dst_port": null, "proto": "TCP", "start_ts": 1765770900.0, "end_ts": 1765770906.25, "method": "behavior-based", "mitre_id": "T1046", "mitre_name": "Network Service Discovery", "details": {"unique_ports": 26, "sample_ports": [21, 22, 23, 25, 53, 80, 110, 111, 135, 139]}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "BRUTE_FORCE", "severity": "high", "title": "Repeated Authentication/Service Brute Force on Port 22", "src_ip": "203.0.113.50", "dst_ip": "192.168.10.20", "dst_port": 22, "proto": "TCP", "start_ts": 1765770900.25, "end_ts": 1765770958.0, "method": "behavior-based", "mitre_id": "T1110", "mitre_name": "Brute Force", "details": {"attempts_in_window": 17}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "BRUTE_FORCE", "severity": "high", "title": "Repeated Authentication/Service Brute Force on Port 3389", "src_ip": "203.0.113.50", "dst_ip": "192.168.10.30", "dst_port": 3389, "proto": "TCP", "start_ts": 1765770965.0, "end_ts": 1765770977.099999, "method": "behavior-based", "mitre_id": "T1110", "mitre_name": "Brute Force", "details": {"attempts_in_window": 12}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "srv-file-01", "role": "file_web_server", "os": "Ubuntu", "criticality": "high"}}, {"alert_type": "IDS_SIGNATURE", "severity": "high", "title": "[SID 1001] Suspicious C2 Port Usage", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.77", "dst_port": 4444, "proto": "TCP", "start_ts": 1765771000.0, "end_ts": 1765771000.099999, "method": "rule-based", "mitre_id": "T1571", "mitre_name": "Non-Standard Port", "details": {"sid": "1001", "matched_packets": 2}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "IDS_SIGNATURE", "severity": "medium", "title": "[SID 1003] Suspicious Self-Signed or Rare TLS SNI", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.77", "dst_port": 8443, "proto": "TCP", "start_ts": 1765771020.438859, "end_ts": 1765771349.618569, "method": "rule-based", "mitre_id": "T1573", "mitre_name": "Encrypted Channel", "details": {"sid": "1003", "matched_packets": 12}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "C2_BEACONING", "severity": "high", "title": "Periodic Outbound Beaconing (Possible C2)", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.77", "dst_port": 8443, "proto": "TCP", "start_ts": 1765771020.438859, "end_ts": 1765771349.618569, "method": "behavior-based", "mitre_id": "T1071", "mitre_name": "Application Layer Protocol", "details": {"beacon_count": 12, "mean_interval_sec": 29.93, "interval_cv": 0.022}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "LATERAL_MOVEMENT", "severity": "high", "title": "East-West Lateral Movement / Admin Service Enumeration", "src_ip": "192.168.10.20", "dst_ip": "192.168.10.30, 192.168.10.40, 192.168.10.5", "dst_port": null, "proto": "TCP", "start_ts": 1765771080.0, "end_ts": 1765771092.0, "method": "behavior-based", "mitre_id": "T1021", "mitre_name": "Remote Services", "details": {"targets": ["192.168.10.30", "192.168.10.40", "192.168.10.5"], "ports": [135, 445, 3389], "connection_attempts": 9}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "DNS_TUNNELING", "severity": "high", "title": "Suspected DNS Tunneling to bad-c2.example", "src_ip": "192.168.10.20", "dst_ip": "192.168.10.2", "dst_port": 53, "proto": "UDP", "start_ts": 1765771140.0, "end_ts": 1765771165.5, "method": "behavior-based", "mitre_id": "T1048.003", "mitre_name": "Exfiltration Over Unencrypted Non-C2 Protocol", "details": {"base_domain": "bad-c2.example", "suspicious_queries": 18, "avg_entropy": 4.01, "sample_query": "c59c0996daeee6f529a279764017f2ed6cfc.tunnel.bad-c2.example"}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "dc-dns-01", "role": "dns_server", "os": "Ubuntu", "criticality": "high"}}, {"alert_type": "TRAFFIC_SPIKE", "severity": "medium", "title": "Bandwidth Spike Detected (z-score 3.70)", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.99", "dst_port": 8088, "proto": "TCP", "start_ts": 1765771205.503831, "end_ts": 1765771253.526538, "method": "behavior-based", "mitre_id": "T1498", "mitre_name": "Network Denial of Service", "details": {"window_bytes": 262143, "baseline_mean": 26635.6, "z_score": 3.7, "src_port": 60100}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "DATA_EXFILTRATION", "severity": "critical", "title": "Large Asymmetric Outbound Data Transfer (Possible Exfiltration)", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.99", "dst_port": 8088, "proto": "TCP", "start_ts": 1765771220.0, "end_ts": 1765771229.049999, "method": "behavior-based", "mitre_id": "T1048", "mitre_name": "Exfiltration Over Alternative Protocol", "details": {"outbound_bytes": 252074, "inbound_bytes": 154, "upload_download_ratio": 1636.84, "dst_ports": [8088]}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "UNUSUAL_PORT", "severity": "medium", "title": "Traffic on Non-Standard Port 8088/TCP", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.99", "dst_port": 8088, "proto": "TCP", "start_ts": 1765771220.0, "end_ts": 1765771229.049999, "method": "rule-based", "mitre_id": "T1571", "mitre_name": "Non-Standard Port", "details": {"packets": 181}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}, {"alert_type": "DDOS_FLOOD", "severity": "high", "title": "High-Rate Inbound Packet Flood (Possible DDoS)", "src_ip": "203.0.113.80", "dst_ip": "192.168.10.30", "dst_port": 80, "proto": "TCP", "start_ts": 1765771300.0, "end_ts": 1765771314.279999, "method": "behavior-based", "mitre_id": "T1498", "mitre_name": "Network Denial of Service", "details": {"packets_in_window": 120, "window_sec": 60}, "suppressed": false, "suppression_reason": "", "asset_info": {"name": "srv-file-01", "role": "file_web_server", "os": "Ubuntu", "criticality": "high"}}], "suppressed_alerts": [{"alert_type": "TRAFFIC_SPIKE", "severity": "medium", "title": "Bandwidth Spike Detected (z-score 2.89)", "src_ip": "104.18.20.15", "dst_ip": "192.168.10.20", "dst_port": 52300, "proto": "TCP", "start_ts": 1765770420.0, "end_ts": 1765770460.947528, "method": "behavior-based", "mitre_id": "T1498", "mitre_name": "Network Denial of Service", "details": {"window_bytes": 210603, "baseline_mean": 26635.6, "z_score": 2.89, "src_port": 443}, "suppressed": true, "suppression_reason": "Whitelisted service: Ubuntu Software Updates", "asset_info": {"name": "ws-user-01", "role": "workstation", "os": "Windows 11", "criticality": "medium"}}], "investigation": {"severity_counts": {"medium": 4, "high": 7, "critical": 1}, "affected_systems": [{"ip": "192.168.10.2", "hostname": "dc-dns-01", "role": "dns_server", "status": "targeted"}, {"ip": "192.168.10.20", "hostname": "ws-user-01", "role": "workstation", "status": "compromised_source"}, {"ip": "192.168.10.30", "hostname": "srv-file-01", "role": "file_web_server", "status": "targeted"}, {"ip": "192.168.10.40", "hostname": "srv-db-01", "role": "db_backup_server", "status": "targeted"}, {"ip": "192.168.10.5", "hostname": "sec-mon-01", "role": "monitoring_siem", "status": "targeted"}], "iocs": {"external_ips": ["198.51.100.77", "198.51.100.99", "203.0.113.50", "203.0.113.80"], "suspicious_domains": ["bad-c2.example", "c2-sync-agent.example"], "abused_ports": [22, 53, 80, 3389, 4444, 8088, 8443]}, "mitre_attack": [{"id": "T1021", "name": "Remote Services"}, {"id": "T1046", "name": "Network Service Discovery"}, {"id": "T1048", "name": "Exfiltration Over Alternative Protocol"}, {"id": "T1048.003", "name": "Exfiltration Over Unencrypted Non-C2 Protocol"}, {"id": "T1071", "name": "Application Layer Protocol"}, {"id": "T1110", "name": "Brute Force"}, {"id": "T1498", "name": "Network Denial of Service"}, {"id": "T1571", "name": "Non-Standard Port"}, {"id": "T1573", "name": "Encrypted Channel"}], "root_cause_stages": ["Entry Vector / Initial Access: External host(s) performed port scanning and credential brute-force attempts against SSH/RDP services.", "Command & Control (C2): Compromised internal workstation established non-standard port callbacks and periodic beaconing to external C2 infrastructure.", "Lateral Movement: Compromised host probed multiple internal servers over SMB/RPC/RDP (ports 135, 445, 3389).", "Data Exfiltration: High-entropy DNS tunneling queries and large asymmetric outbound transfers were observed toward external endpoints.", "Availability Impact: High-rate inbound packet flood targeted internal web/file services."], "timeline": [{"start": "2025-12-15 03:55:00 UTC", "end": "2025-12-15 03:55:06 UTC", "alert_type": "PORT_SCAN", "severity": "medium", "title": "Network Port Scanning Detected", "src_ip": "203.0.113.50", "dst_ip": "192.168.10.20", "dst_port": null, "method": "behavior-based", "mitre": "T1046 (Network Service Discovery)", "details": {"unique_ports": 26, "sample_ports": [21, 22, 23, 25, 53, 80, 110, 111, 135, 139]}}, {"start": "2025-12-15 03:55:00 UTC", "end": "2025-12-15 03:55:58 UTC", "alert_type": "BRUTE_FORCE", "severity": "high", "title": "Repeated Authentication/Service Brute Force on Port 22", "src_ip": "203.0.113.50", "dst_ip": "192.168.10.20", "dst_port": 22, "method": "behavior-based", "mitre": "T1110 (Brute Force)", "details": {"attempts_in_window": 17}}, {"start": "2025-12-15 03:56:05 UTC", "end": "2025-12-15 03:56:17 UTC", "alert_type": "BRUTE_FORCE", "severity": "high", "title": "Repeated Authentication/Service Brute Force on Port 3389", "src_ip": "203.0.113.50", "dst_ip": "192.168.10.30", "dst_port": 3389, "method": "behavior-based", "mitre": "T1110 (Brute Force)", "details": {"attempts_in_window": 12}}, {"start": "2025-12-15 03:56:40 UTC", "end": "2025-12-15 03:56:40 UTC", "alert_type": "IDS_SIGNATURE", "severity": "high", "title": "[SID 1001] Suspicious C2 Port Usage", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.77", "dst_port": 4444, "method": "rule-based", "mitre": "T1571 (Non-Standard Port)", "details": {"sid": "1001", "matched_packets": 2}}, {"start": "2025-12-15 03:57:00 UTC", "end": "2025-12-15 04:02:29 UTC", "alert_type": "IDS_SIGNATURE", "severity": "medium", "title": "[SID 1003] Suspicious Self-Signed or Rare TLS SNI", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.77", "dst_port": 8443, "method": "rule-based", "mitre": "T1573 (Encrypted Channel)", "details": {"sid": "1003", "matched_packets": 12}}, {"start": "2025-12-15 03:57:00 UTC", "end": "2025-12-15 04:02:29 UTC", "alert_type": "C2_BEACONING", "severity": "high", "title": "Periodic Outbound Beaconing (Possible C2)", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.77", "dst_port": 8443, "method": "behavior-based", "mitre": "T1071 (Application Layer Protocol)", "details": {"beacon_count": 12, "mean_interval_sec": 29.93, "interval_cv": 0.022}}, {"start": "2025-12-15 03:58:00 UTC", "end": "2025-12-15 03:58:12 UTC", "alert_type": "LATERAL_MOVEMENT", "severity": "high", "title": "East-West Lateral Movement / Admin Service Enumeration", "src_ip": "192.168.10.20", "dst_ip": "192.168.10.30, 192.168.10.40, 192.168.10.5", "dst_port": null, "method": "behavior-based", "mitre": "T1021 (Remote Services)", "details": {"targets": ["192.168.10.30", "192.168.10.40", "192.168.10.5"], "ports": [135, 445, 3389], "connection_attempts": 9}}, {"start": "2025-12-15 03:59:00 UTC", "end": "2025-12-15 03:59:25 UTC", "alert_type": "DNS_TUNNELING", "severity": "high", "title": "Suspected DNS Tunneling to bad-c2.example", "src_ip": "192.168.10.20", "dst_ip": "192.168.10.2", "dst_port": 53, "method": "behavior-based", "mitre": "T1048.003 (Exfiltration Over Unencrypted Non-C2 Protocol)", "details": {"base_domain": "bad-c2.example", "suspicious_queries": 18, "avg_entropy": 4.01, "sample_query": "c59c0996daeee6f529a279764017f2ed6cfc.tunnel.bad-c2.example"}}, {"start": "2025-12-15 04:00:05 UTC", "end": "2025-12-15 04:00:53 UTC", "alert_type": "TRAFFIC_SPIKE", "severity": "medium", "title": "Bandwidth Spike Detected (z-score 3.70)", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.99", "dst_port": 8088, "method": "behavior-based", "mitre": "T1498 (Network Denial of Service)", "details": {"window_bytes": 262143, "baseline_mean": 26635.6, "z_score": 3.7, "src_port": 60100}}, {"start": "2025-12-15 04:00:20 UTC", "end": "2025-12-15 04:00:29 UTC", "alert_type": "DATA_EXFILTRATION", "severity": "critical", "title": "Large Asymmetric Outbound Data Transfer (Possible Exfiltration)", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.99", "dst_port": 8088, "method": "behavior-based", "mitre": "T1048 (Exfiltration Over Alternative Protocol)", "details": {"outbound_bytes": 252074, "inbound_bytes": 154, "upload_download_ratio": 1636.84, "dst_ports": [8088]}}, {"start": "2025-12-15 04:00:20 UTC", "end": "2025-12-15 04:00:29 UTC", "alert_type": "UNUSUAL_PORT", "severity": "medium", "title": "Traffic on Non-Standard Port 8088/TCP", "src_ip": "192.168.10.20", "dst_ip": "198.51.100.99", "dst_port": 8088, "method": "rule-based", "mitre": "T1571 (Non-Standard Port)", "details": {"packets": 181}}, {"start": "2025-12-15 04:01:40 UTC", "end": "2025-12-15 04:01:54 UTC", "alert_type": "DDOS_FLOOD", "severity": "high", "title": "High-Rate Inbound Packet Flood (Possible DDoS)", "src_ip": "203.0.113.80", "dst_ip": "192.168.10.30", "dst_port": 80, "method": "behavior-based", "mitre": "T1498 (Network Denial of Service)", "details": {"packets_in_window": 120, "window_sec": 60}}], "carved_pcap_packets": 501, "carved_pcap_path": "D:\\CODING\\Projects\\HCL Project\\output\\incident_evidence.pcap"}, "mitigation": {"containment": ["Block malicious external IPs at perimeter firewall: 198.51.100.77, 198.51.100.99, 203.0.113.50, 203.0.113.80.", "Sinkhole or block suspicious domains in DNS resolver: bad-c2.example, c2-sync-agent.example.", "Isolate compromised internal host(s) from LAN/VLAN: 192.168.10.20.", "Reset credentials and revoke active sessions for accounts on affected systems."], "recovery": ["Image or re-provision compromised hosts and verify persistence mechanisms are removed.", "Patch exposed services (SSH, RDP, SMB) and disable unused ports on servers.", "Deploy updated Suricata/Snort signatures for detected C2 ports and suspicious TLS SNIs."], "prevention": ["Enforce egress filtering: restrict outbound traffic on non-standard ports (e.g., 4444, 8088, 8443).", "Segment workstation VLANs from server/DB VLANs and restrict East-West SMB/RDP/RPC access.", "Enable DNS query logging and entropy/length monitoring to catch DNS tunneling early.", "Apply least-privilege and Zero Trust network access controls across internal services.", "Continue tuning whitelist rules for approved business traffic (e.g., OS update servers)."]}};
+let currentSev = "all";
+let chartMetric = "bytes";
+
+function fmtTime(ts) {
+  return new Date(ts * 1000).toISOString().replace("T", " ").slice(0, 19);
+}
+
+function renderKPIs() {
+  const b = REPORT.baseline;
+  const items = [
+    ["Packets Analyzed", b.packet_count],
+    ["Total Bytes", b.total_bytes.toLocaleString()],
+    ["Active Alerts", REPORT.alerts.length],
+    ["Whitelisted Events", REPORT.suppressed_alerts.length],
+    ["Duration (s)", b.duration_sec]
+  ];
+  document.getElementById("kpis").innerHTML = items.map(([k, v]) =>
+    `<div class="kpi"><div class="label">${k}</div><div class="val">${v}</div></div>`
+  ).join("");
+}
+
+function setMetric(m) {
+  chartMetric = m;
+  document.getElementById("metric-bytes").classList.toggle("active", m === "bytes");
+  document.getElementById("metric-packets").classList.toggle("active", m === "packets");
+  renderChart();
+}
+
+function renderChart() {
+  const wins = REPORT.baseline.time_windows || [];
+  const svg = document.getElementById("spike-chart");
+  const tip = document.getElementById("tooltip");
+  if (!wins.length) { svg.innerHTML = ""; return; }
+
+  const W = 1060, H = 200, padL = 55, padB = 28, padT = 14, padR = 12;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxVal = Math.max(...wins.map(w => w[chartMetric]), 1);
+  const barW = Math.max(plotW / wins.length - 4, 6);
+
+  let html = `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#d0d7de"/>`;
+  html += `<text x="6" y="${padT + 10}" font-size="11" fill="#59636e">${maxVal.toLocaleString()}</text>`;
+  html += `<text x="6" y="${padT + plotH}" font-size="11" fill="#59636e">0</text>`;
+
+  wins.forEach((w, i) => {
+    const v = w[chartMetric];
+    const bh = Math.max((v / maxVal) * plotH, 2);
+    const x = padL + i * (plotW / wins.length) + 2;
+    const y = padT + plotH - bh;
+    const isHigh = v > maxVal * 0.6;
+    const color = isHigh ? "#cf222e" : "#0969da";
+    html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${color}" rx="2"
+      data-info="${w.start_utc} UTC | ${w.bytes.toLocaleString()} bytes | ${w.packets} pkts"
+      onmousemove="showTip(event, this.dataset.info)" onmouseleave="hideTip()"/>`;
+    if (i % 3 === 0) {
+      html += `<text x="${x.toFixed(1)}" y="${H - 8}" font-size="10" fill="#59636e">${w.start_utc.slice(0,5)}</text>`;
+    }
+  });
+  svg.innerHTML = html;
+}
+
+function showTip(e, text) {
+  const tip = document.getElementById("tooltip");
+  tip.style.display = "block";
+  tip.textContent = text;
+  tip.style.left = (e.clientX + 12) + "px";
+  tip.style.top = (e.clientY - 24) + "px";
+}
+function hideTip() { document.getElementById("tooltip").style.display = "none"; }
+
+function setSev(sev, btn) {
+  currentSev = sev;
+  document.querySelectorAll("[data-sev]").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderAlerts();
+}
+
+function toggleDetail(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+
+function renderAlerts() {
+  const method = document.getElementById("method-filter").value;
+  const q = document.getElementById("search-box").value.toLowerCase().trim();
+  const includeSupp = document.getElementById("show-suppressed").checked;
+
+  let list = REPORT.alerts.slice();
+  if (includeSupp) list = list.concat(REPORT.suppressed_alerts);
+
+  const filtered = list.filter(a => {
+    if (currentSev !== "all" && a.severity !== currentSev) return false;
+    if (method !== "all" && a.method !== method) return false;
+    if (q) {
+      const hay = `${a.alert_type} ${a.src_ip} ${a.dst_ip} ${a.dst_port || ""} ${a.mitre_id} ${a.mitre_name} ${a.title}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById("alerts-body");
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="color:#59636e;">No matching alerts.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((a, idx) => {
+    const did = "det-" + idx;
+    const suppTag = a.suppressed ? ` <small style="color:#59636e;">(whitelisted)</small>` : "";
+    return `
+      <tr class="alert-row" onclick="toggleDetail('${did}')">
+        <td>${fmtTime(a.start_ts)}</td>
+        <td><span class="badge sev-${a.severity}">${a.severity}</span></td>
+        <td>${a.alert_type}${suppTag}</td>
+        <td>${a.src_ip}</td>
+        <td>${a.dst_ip}</td>
+        <td>${a.dst_port || "-"}</td>
+        <td>${a.method}</td>
+        <td>${a.mitre_id} (${a.mitre_name})</td>
+      </tr>
+      <tr class="detail-row" id="${did}">
+        <td colspan="8">
+          <strong>${a.title}</strong>
+          ${a.suppression_reason ? `<div><em>${a.suppression_reason}</em></div>` : ""}
+          <pre>${JSON.stringify({details: a.details, asset: a.asset_info}, null, 2)}</pre>
+        </td>
+      </tr>`;
+  }).join("");
+}
+
+function renderBaselineAndRCA() {
+  const b = REPORT.baseline;
+  const seg = b.segments || {};
+  const dns = b.dns_summary || {};
+  const talkers = (b.top_talkers_by_bytes || []).map(([ip, bytes]) => `<li>${ip}: ${bytes.toLocaleString()} bytes</li>`).join("");
+  document.getElementById("baseline-box").innerHTML = `
+    <ul>
+      <li><strong>Segments:</strong> North-South = ${seg.north_south || 0} pkts, East-West = ${seg.east_west || 0} pkts</li>
+      <li><strong>Protocols:</strong> ${JSON.stringify(b.protocols || {})}</li>
+      <li><strong>DNS:</strong> ${dns.total_queries || 0} queries, ${dns.unique_domains || 0} unique domains, avg len ${dns.avg_length || 0}</li>
+      <li><strong>Bandwidth:</strong> avg ${(b.bandwidth || {}).avg_bps || 0} B/s</li>
+    </ul>
+    <strong style="font-size:13px;">Top Talkers (Bytes)</strong>
+    <ul>${talkers}</ul>
+  `;
+
+  const inv = REPORT.investigation;
+  const stages = (inv.root_cause_stages || []).map(s => `<li>${s}</li>`).join("");
+  const iocs = inv.iocs || {};
+  document.getElementById("rca-box").innerHTML = `
+    <ul>${stages}</ul>
+    <ul style="margin-top:8px;">
+      <li><strong>External IoCs:</strong> ${(iocs.external_ips || []).join(", ") || "None"}</li>
+      <li><strong>Suspicious Domains:</strong> ${(iocs.suspicious_domains || []).join(", ") || "None"}</li>
+      <li><strong>Abused Ports:</strong> ${(iocs.abused_ports || []).join(", ") || "None"}</li>
+      <li><strong>Carved PCAP:</strong> ${inv.carved_pcap_path} (${inv.carved_pcap_packets} pkts)</li>
+    </ul>
+  `;
+}
+
+function renderMitigation() {
+  const m = REPORT.mitigation;
+  const groups = [
+    ["Containment Actions", m.containment || []],
+    ["Recovery Actions", m.recovery || []],
+    ["Prevention Recommendations", m.prevention || []]
+  ];
+  document.getElementById("mitigation-box").innerHTML = groups.map(([title, items]) => `
+    <div style="margin-bottom:10px;">
+      <strong style="font-size:13px;">${title}</strong>
+      <div style="margin-top:6px;">
+        ${items.map(t => `
+          <label class="check-item">
+            <input type="checkbox" onchange="this.parentElement.classList.toggle('done', this.checked)">
+            <span>${t}</span>
+          </label>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+renderKPIs();
+renderChart();
+renderAlerts();
+renderBaselineAndRCA();
+renderMitigation();
+</script>
+</body>
+</html>

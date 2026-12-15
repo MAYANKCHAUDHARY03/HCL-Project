@@ -1,4 +1,10 @@
 {
+  "project": {
+    "title": "Network Traffic Analysis and Anomaly Detection",
+    "student_name": "Mayank Sharma",
+    "roll_no": "2500320100703",
+    "github_repo": "https://github.com/your-username/HCL-Project"
+  },
   "internal_subnets": ["192.168.10.0/24"],
   "hosts": {
     "192.168.10.2": {"name": "dc-dns-01", "role": "dns_server", "os": "Ubuntu", "criticality": "high"},

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from nta.detector import Alert
+from nta.html_report import write_html_report
 from nta.pdf_report import markdown_to_pdf
 
 
@@ -47,12 +48,15 @@ def write_reports(
     alerts: list[Alert],
     suppressed_alerts: list[Alert],
     investigation: dict,
-) -> tuple[Path, Path, Path]:
+    project_meta: dict | None = None,
+) -> tuple[Path, Path, Path, Path]:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     mitigation = build_mitigation_plan(investigation)
+    meta = project_meta or {}
 
     summary_json = {
+        "project": meta,
         "baseline": baseline,
         "alerts": [asdict(a) for a in alerts],
         "suppressed_alerts": [asdict(a) for a in suppressed_alerts],
@@ -65,6 +69,15 @@ def write_reports(
 
     lines: list[str] = []
     lines.append("# Network Traffic Analysis and Anomaly Detection Report\n")
+
+    student_name = meta.get("student_name", "Mayank Sharma")
+    roll_no = meta.get("roll_no", "2500320100703")
+    github_repo = meta.get("github_repo", "")
+    lines.append(f"- Name: {student_name}")
+    lines.append(f"- Roll No: {roll_no}")
+    if github_repo:
+        lines.append(f"- GitHub Repository: {github_repo}")
+    lines.append("")
 
     lines.append("## 1. Summary")
     lines.append(f"- Total packets analyzed: {baseline['packet_count']}")
@@ -165,4 +178,13 @@ def write_reports(
         f.write(md_text)
 
     pdf_path = markdown_to_pdf(md_text, out / "investigation_report.pdf")
-    return md_path, json_path, pdf_path
+    html_path = write_html_report(
+        out / "investigation_report.html",
+        meta,
+        baseline,
+        alerts,
+        suppressed_alerts,
+        investigation,
+        mitigation,
+    )
+    return md_path, json_path, pdf_path, html_path

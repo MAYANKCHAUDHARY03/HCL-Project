@@ -20,9 +20,13 @@ def run_pipeline(
     config_dir: Path,
     data_dir: Path,
     out_dir: Path,
+    repo_url: str | None = None,
 ) -> dict:
     assets_cfg = load_json(config_dir / "assets.json")
     rules_cfg = load_json(config_dir / "rules.json")
+    project_meta = dict(assets_cfg.get("project", {}))
+    if repo_url:
+        project_meta["github_repo"] = repo_url
 
     if pcap_path is None:
         sim_files = save_simulation(data_dir)
@@ -42,12 +46,13 @@ def run_pipeline(
         assets_cfg,
         carve_path=carved_pcap,
     )
-    md_path, json_path, pdf_path = write_reports(
+    md_path, json_path, pdf_path, html_path = write_reports(
         out_dir,
         baseline,
         det_res["alerts"],
         det_res["suppressed_alerts"],
         investigation,
+        project_meta=project_meta,
     )
 
     print(f"Analyzed {baseline['packet_count']} packets ({baseline['total_bytes']} bytes)")
@@ -57,6 +62,7 @@ def run_pipeline(
         print(f"  [{alert.severity.upper()}] {alert.alert_type}: {alert.src_ip} -> {alert.dst_ip}{port_txt} ({alert.mitre_id})")
     print(f"Report written to: {md_path}")
     print(f"PDF report written to: {pdf_path}")
+    print(f"Interactive HTML report written to: {html_path}")
     print(f"JSON summary written to: {json_path}")
     return {"baseline": baseline, "alerts": det_res["alerts"], "investigation": investigation}
 
@@ -68,9 +74,10 @@ def main() -> None:
     parser.add_argument("--config-dir", type=Path, default=root / "config", help="Directory containing assets.json and rules.json")
     parser.add_argument("--data-dir", type=Path, default=root / "data", help="Directory for generated PCAP/logs")
     parser.add_argument("--out-dir", type=Path, default=root / "output", help="Directory for reports and carved PCAP")
+    parser.add_argument("--repo-url", type=str, default=None, help="GitHub repository URL to embed in reports")
     args = parser.parse_args()
 
-    run_pipeline(args.pcap, args.config_dir, args.data_dir, args.out_dir)
+    run_pipeline(args.pcap, args.config_dir, args.data_dir, args.out_dir, repo_url=args.repo_url)
 
 
 if __name__ == "__main__":
